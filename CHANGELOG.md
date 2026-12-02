@@ -3,6 +3,10 @@
 All notable changes to UltraShot. Each `## <version>` section is used as the
 GitHub Release notes and the in-app (Sparkle) update notes.
 
+## 0.2.3
+
+- **Move the recording area**: drag inside the selected area to move it, drag a corner or edge to resize it, and drag outside it to start a new selection. Before, a drag inside the area went through to the app underneath (selecting its text, for example).
+
 ## 0.2.2
 
 - **Shortcut conflict notice**: when the macOS screenshot shortcuts (⇧⌘3, ⇧⌘4, ⇧⌘5) are still on, macOS takes those keys before UltraShot. UltraShot now says so at launch, lists the affected actions and opens the right page in System Settings. The notice closes itself once the conflict is gone; **Fix Shortcut Conflict…** in the menu bar menu brings it back.

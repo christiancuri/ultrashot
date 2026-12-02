@@ -22,6 +22,11 @@ final class OverlayWindow: NSWindow {
         hasShadow = false
         isReleasedWhenClosed = false
         acceptsMouseMovedEvents = true
+        // A borderless window lets clicks on fully transparent pixels fall through to the
+        // window below. Over the live screen (recording) the selection is cut out of the dim
+        // and fully transparent, so dragging it to move it selected text in the app below.
+        // Setting this explicitly makes the whole window take the mouse.
+        ignoresMouseEvents = false
         isMovable = false
         animationBehavior = .none
         setFrame(screen.frame, display: false)
