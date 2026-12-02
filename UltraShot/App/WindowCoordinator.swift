@@ -15,6 +15,7 @@ final class WindowCoordinator {
     /// Keeps the bridge's hosting window alive.
     private var bridgeWindow: NSWindow?
     private var onboarding: OnboardingWindowController?
+    private var shortcutConflicts: ShortcutConflictWindowController?
 
     func start() {
         installSettingsBridge()
@@ -69,6 +70,14 @@ final class WindowCoordinator {
     func showOnboarding() {
         let controller = onboarding ?? OnboardingWindowController()
         onboarding = controller
+        NSApp.setActivationPolicy(.regular)
+        NSApp.activate()
+        controller.show()
+    }
+
+    func showShortcutConflicts() {
+        let controller = shortcutConflicts ?? ShortcutConflictWindowController()
+        shortcutConflicts = controller
         NSApp.setActivationPolicy(.regular)
         NSApp.activate()
         controller.show()

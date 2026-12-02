@@ -239,6 +239,7 @@ final class ThumbnailCard {
             Log.thumbnail.info("menu: \(titles.joined(separator: " | "), privacy: .public)")
         case "delete": delete()
         case "annotate": annotate()
+        case "quicklook": NSApp.activate(); toggleQuickLook()
         case "dragged": dragEnded(delivered: true, keepRequested: false)
         case "saved-feedback": view.setHovered(true, takeKey: false); view.showFeedback("Saved")
         default: Log.thumbnail.error("unknown debug action \(action, privacy: .public)")

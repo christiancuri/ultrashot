@@ -24,7 +24,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         model.actions = AppModel.Actions(
             showSettings: { [weak self] in self?.windows.showSettings() },
-            showOnboarding: { [weak self] in self?.windows.showOnboarding() }
+            showOnboarding: { [weak self] in self?.windows.showOnboarding() },
+            showShortcutConflicts: { [weak self] in self?.windows.showShortcutConflicts() }
         )
         windows.start()
         statusItem.start()
@@ -35,6 +36,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } else {
             Log.app.notice("screen recording permission missing: showing onboarding")
             windows.showOnboarding()
+        }
+        // With the macOS screenshot shortcuts on, ⇧⌘4 and friends open the macOS tool
+        // instead of UltraShot: say so up front (after the permission onboarding, if any).
+        if ShortcutConflictWindowController.shouldRemindAtLaunch {
+            Log.app.notice("macOS screenshot shortcuts conflict with UltraShot's: showing the notice")
+            windows.showShortcutConflicts()
         }
 
         DebugLaunchHooks.run(model: model)

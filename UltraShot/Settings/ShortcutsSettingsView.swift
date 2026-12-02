@@ -3,7 +3,7 @@ import KeyboardShortcuts
 import SwiftUI
 
 struct ShortcutsSettingsView: View {
-    @State private var systemConflicts: [SystemScreenshotShortcuts.Shortcut] = []
+    @State private var systemConflicts: [SystemScreenshotShortcuts.Conflict] = []
 
     var body: some View {
         Form {
@@ -16,8 +16,8 @@ struct ShortcutsSettingsView: View {
                         Text("They take precedence over UltraShot. Turn them off in System Settings › Keyboard › Keyboard Shortcuts › Screenshots:")
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
-                        ForEach(systemConflicts, id: \.self) { shortcut in
-                            Text("• \(shortcut.title)")
+                        ForEach(systemConflicts, id: \.self) { conflict in
+                            Text("• \(conflict.keys)  \(conflict.action)")
                                 .font(.callout)
                         }
                         Button("Open Keyboard Shortcuts…") { SystemScreenshotShortcuts.openSystemSettings() }
@@ -48,6 +48,6 @@ struct ShortcutsSettingsView: View {
 
     /// The user can change these in System Settings at any time: re-read on every activation.
     private func readConflicts() {
-        systemConflicts = SystemScreenshotShortcuts.enabled()
+        systemConflicts = SystemScreenshotShortcuts.conflicts()
     }
 }

@@ -14,7 +14,7 @@ ULTRASHOT_DEBUG_EXPORT_DIR=/tmp/ultrashot-export "$APP"
 
 | Variable | Effect |
 |---|---|
-| `ULTRASHOT_DEBUG_OPEN=<surface>` (or `-debug-open <surface>`) | Opens a surface at launch: `settings`, `settings:<tab>` (general, shortcuts, quickAccess, screenshots, recording, about), `onboarding`, `capture-area`, `capture-fullscreen`, `capture-window`, `capture-annotate`, `record`, `record-panel`, `thumbnail-sample`, `annotate-sample`, `overlay-sample` or `check-updates` (a user-initiated Sparkle check; pair it with `ULTRASHOT_DEBUG_FEED_URL`). |
+| `ULTRASHOT_DEBUG_OPEN=<surface>` (or `-debug-open <surface>`) | Opens a surface at launch: `settings`, `settings:<tab>` (general, shortcuts, quickAccess, screenshots, recording, about), `onboarding`, `shortcut-conflicts`, `capture-area`, `capture-fullscreen`, `capture-window`, `capture-annotate`, `record`, `record-panel`, `thumbnail-sample`, `annotate-sample`, `overlay-sample` or `check-updates` (a user-initiated Sparkle check; pair it with `ULTRASHOT_DEBUG_FEED_URL`). |
 | `ULTRASHOT_DEBUG_REPEAT=<n>`, `ULTRASHOT_DEBUG_REPEAT_INTERVAL=<s>` | Opens the surface `n` times, `s` seconds apart (default 4). Useful for memory checks. |
 | `ULTRASHOT_DEBUG_QUIT_AFTER=<s>` | Quits through the real quit path (`NSApp.terminate`) after `s` seconds. |
 | `ULTRASHOT_DEBUG_FAKE_SNAPSHOT=1` | Capture flows use a synthetic desktop instead of the real screen. |
@@ -32,7 +32,7 @@ ULTRASHOT_DEBUG_EXPORT_DIR=/tmp/ultrashot-export "$APP"
 | `ULTRASHOT_DEBUG_AFTER_CAPTURE="screenshot=<flags>;recording=<flags>"` | Overrides the after-capture actions. Flags are `thumbnail`, `copy` and `save` joined with `+`, or `none`. |
 | `ULTRASHOT_DEBUG_AUTOCLOSE=<s>\|off`, `ULTRASHOT_DEBUG_AUTOCLOSE_ACTION=close\|saveAndClose` | Overrides the thumbnail auto-close interval and action. |
 | `ULTRASHOT_DEBUG_QA_POSITION=left\|right` | Overrides the thumbnail position. |
-| `ULTRASHOT_DEBUG_THUMBNAIL_ACTION=<a>[,<a>…]` | Runs one action every 2 s after a thumbnail appears: `hover`, `copy`, `save`, `save-only`, `close`, `delete`, `annotate`, `dragged` (a drop into another app finished), `menu-log` or `saved-feedback`. Add `:screenshot` or `:recording` to limit an action to one kind. |
+| `ULTRASHOT_DEBUG_THUMBNAIL_ACTION=<a>[,<a>…]` | Runs one action every 2 s after a thumbnail appears: `hover`, `copy`, `save`, `save-only`, `close`, `delete`, `annotate`, `dragged` (a drop into another app finished), `quicklook` (toggles the Quick Look panel), `menu-log` or `saved-feedback`. Add `:screenshot` or `:recording` to limit an action to one kind. |
 | `ULTRASHOT_DEBUG_ANNOTATE_FINISH=copy\|save` | Every annotation session runs the script below, then finishes with Copy or Save through the real completion. |
 | `ULTRASHOT_DEBUG_ANNOTATE_SCRIPT=<steps>` | Scripted annotator steps: `sample`, `text`, `palette`, `textalign`, `selftest`, `tool=<name>`, `copy` and `save`. |
 | `ULTRASHOT_DEBUG_ANNOTATE_DELAY=<s>` | Wait before the scripted Copy or Save (default 3). |
@@ -45,6 +45,8 @@ ULTRASHOT_DEBUG_EXPORT_DIR=/tmp/ultrashot-export "$APP"
 | `ULTRASHOT_DEBUG_MIC_MENU=1` | With `record-panel`, opens the panel's microphone menu 1.5 s after the panel appears. Menu tracking blocks `ULTRASHOT_DEBUG_QUIT_AFTER`, so stop the app with `kill`. |
 | `ULTRASHOT_DEBUG_MIC=on\|off`, `ULTRASHOT_DEBUG_MIC_DEVICE=<uniqueID>\|default\|non-default\|missing` | Override the microphone toggle and device for the panel, Settings › Recording and recordings, without saving them. `non-default` is the first connected input that isn't the system default; `missing` is a device that isn't connected (shown as "Debug Microphone (disconnected)"; recordings fall back to the system default). With the mic on, a recording asks for microphone access if it was never granted. |
 | `ULTRASHOT_DEBUG_STALLS=1` | From the first capture on, a watchdog thread pings the main thread every 16 ms and logs (category `perf`) every stall over 50 ms with the capture phases that ran during it. Capture phases are timed in every Debug build (`phase <name> <ms> ms`). |
+| `ULTRASHOT_DEBUG_SHORTCUT_CONFLICTS=1` | Reports two fake conflicts with the macOS screenshot shortcuts and shows the Shortcut Conflict window at launch (also `-debug-open shortcut-conflicts`). |
+| `ULTRASHOT_DEBUG_SCREEN=<index>` | `annotate-sample` and the thumbnail's Annotate open on `NSScreen.screens[index]` instead of the screen with the pointer. |
 | `ULTRASHOT_DEBUG_FEED_URL=<url>` | Sparkle reads this appcast instead of `SUFeedURL`, e.g. a local feed that lists a higher version, to test the update check. Without it, automation runs (any `ULTRASHOT_DEBUG_*` switch) don't start the updater, so no update window appears mid-run. |
 
 Automation runs should use the fake snapshot, the debug pasteboard and a scratch export

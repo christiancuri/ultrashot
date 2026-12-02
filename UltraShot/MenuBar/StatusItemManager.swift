@@ -128,6 +128,12 @@ final class StatusItemManager: NSObject {
 
     private func makeMenu() -> NSMenu {
         let menu = NSMenu()
+        if !SystemScreenshotShortcuts.conflicts().isEmpty {
+            menu.addItem(item("Fix Shortcut Conflict…", symbol: "exclamationmark.triangle") { [weak self] in
+                self?.model.showShortcutConflicts()
+            })
+            menu.addItem(.separator())
+        }
         let capture = model.capture
         menu.addItem(item("Capture Area", symbol: "rectangle.dashed", shortcut: .captureArea) { capture.captureArea() })
         menu.addItem(item("Capture Area & Annotate", symbol: "pencil.and.outline", shortcut: .captureAreaAnnotate) { capture.captureAreaAndAnnotate() })

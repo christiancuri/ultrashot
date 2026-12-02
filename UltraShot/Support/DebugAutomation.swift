@@ -20,7 +20,7 @@ import UltraShotCore
 ///   real Desktop from tests).
 /// - `ULTRASHOT_DEBUG_THUMBNAIL_ACTION=<action>[,<action>…]`: every two seconds after a
 ///   thumbnail appears, performs the next of `hover`, `copy`, `save`, `save-only`, `close`,
-///   `delete`, `annotate`, `dragged` (a drop into another app ended), `menu-log` or
+///   `delete`, `annotate`, `quicklook`, `dragged` (a drop into another app ended), `menu-log` or
 ///   `saved-feedback` on it;
 ///   `<action>:screenshot` / `<action>:recording` limits it to one kind.
 /// - `ULTRASHOT_DEBUG_AFTER_CAPTURE="screenshot=<flags>;recording=<flags>"`: overrides the
@@ -29,6 +29,8 @@ import UltraShotCore
 ///   its settings.
 /// - `ULTRASHOT_DEBUG_FEED_URL=<url>`: Sparkle reads this appcast instead of `SUFeedURL`
 ///   (e.g. a local feed listing a higher version, to test the update check).
+/// - `ULTRASHOT_DEBUG_SHORTCUT_CONFLICTS=1`: reports two fake conflicts with the macOS
+///   screenshot shortcuts (and shows the conflict window at launch, even if dismissed).
 enum DebugAutomation {
     /// Any `ULTRASHOT_DEBUG_*` switch (or `-debug-open`) is set: an automated run.
     static var isActive: Bool {
@@ -43,6 +45,10 @@ enum DebugAutomation {
 
     static var updateFeedURL: String? {
         value("ULTRASHOT_DEBUG_FEED_URL")
+    }
+
+    static var fakeShortcutConflicts: Bool {
+        value("ULTRASHOT_DEBUG_SHORTCUT_CONFLICTS") == "1"
     }
 
     static var autoSelectRect: CGRect? {

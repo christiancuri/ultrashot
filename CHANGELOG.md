@@ -3,6 +3,10 @@
 All notable changes to UltraShot. Each `## <version>` section is used as the
 GitHub Release notes and the in-app (Sparkle) update notes.
 
+## 0.2.2
+
+- **Shortcut conflict notice**: when the macOS screenshot shortcuts (⇧⌘3, ⇧⌘4, ⇧⌘5) are still on, macOS takes those keys before UltraShot. UltraShot now says so at launch, lists the affected actions and opens the right page in System Settings. The notice closes itself once the conflict is gone; **Fix Shortcut Conflict…** in the menu bar menu brings it back.
+
 ## 0.2.1
 
 - **Choose your microphone**: pick the input device in Settings › Recording or from the chevron next to the microphone button in the record panel. If the chosen device is unplugged, recordings use the system default until it is back.

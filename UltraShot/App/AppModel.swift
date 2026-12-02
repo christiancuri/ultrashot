@@ -24,6 +24,7 @@ final class AppModel {
     struct Actions {
         var showSettings: @MainActor () -> Void = {}
         var showOnboarding: @MainActor () -> Void = {}
+        var showShortcutConflicts: @MainActor () -> Void = {}
     }
 
     @ObservationIgnored let settingsStore: SettingsStore
@@ -85,6 +86,11 @@ final class AppModel {
 
     func showOnboarding() {
         actions.showOnboarding()
+    }
+
+    /// Explains the conflict with the macOS screenshot shortcuts and how to fix it.
+    func showShortcutConflicts() {
+        actions.showShortcutConflicts()
     }
 
     func checkForUpdates() {

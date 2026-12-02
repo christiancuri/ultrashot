@@ -9,7 +9,7 @@ import AppKit
 ///
 /// `-debug-open <name>` (or env `ULTRASHOT_DEBUG_OPEN`), one of: `settings`,
 /// `settings:<tab>` (general, shortcuts, quickAccess, screenshots, recording, about),
-/// `onboarding`, `capture-area`, `capture-fullscreen`, `capture-window`,
+/// `onboarding`, `shortcut-conflicts`, `capture-area`, `capture-fullscreen`, `capture-window`,
 /// `capture-annotate`, `record`, `record-panel`, `thumbnail-sample`, `annotate-sample`, `overlay-sample`,
 /// `check-updates` (with `ULTRASHOT_DEBUG_FEED_URL`, see ``DebugAutomation``).
 ///
@@ -93,6 +93,7 @@ enum DebugLaunchHooks {
         }
         switch name {
         case "onboarding": model.showOnboarding()
+        case "shortcut-conflicts": model.showShortcutConflicts()
         case "capture-area": model.capture.captureArea()
         case "capture-fullscreen": model.capture.captureFullscreen()
         case "capture-window": model.capture.captureWindow()

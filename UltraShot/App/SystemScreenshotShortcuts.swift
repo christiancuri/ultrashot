@@ -1,5 +1,6 @@
 import AppKit
 import Carbon
+import KeyboardShortcuts
 
 /// Detects whether macOS's own screenshot shortcuts are enabled. No public API turns them
 /// off, so the user disables them once in System Settings › Keyboard › Keyboard Shortcuts ›
@@ -53,6 +54,42 @@ enum SystemScreenshotShortcuts {
         }
         return screenshotShortcuts.filter { enabledCombos.contains([$0.keyCode, $0.carbonModifiers]) }
     }
+
+    /// A system screenshot shortcut that is on and bound to the same keys as one of
+    /// UltraShot's shortcuts: macOS handles those keys first, so UltraShot never sees them.
+    struct Conflict: Hashable, Sendable {
+        let system: Shortcut
+        /// The UltraShot action that loses the keys, e.g. "Capture Area".
+        let action: String
+        /// The keys, e.g. "⇧⌘4".
+        let keys: String
+    }
+
+    /// UltraShot shortcuts currently taken over by an enabled system screenshot shortcut.
+    @MainActor
+    static func conflicts() -> [Conflict] {
+        #if DEBUG
+        if DebugAutomation.fakeShortcutConflicts { return debugConflicts }
+        #endif
+        let enabled = enabled()
+        guard !enabled.isEmpty else { return [] }
+        let modifierMask = cmdKey | shiftKey | controlKey | optionKey
+        return Shortcuts.all.compactMap { item in
+            guard let shortcut = KeyboardShortcuts.getShortcut(for: item.name),
+                  let system = enabled.first(where: {
+                      $0.keyCode == shortcut.carbonKeyCode && $0.carbonModifiers == shortcut.carbonModifiers & modifierMask
+                  })
+            else { return nil }
+            return Conflict(system: system, action: item.title, keys: shortcut.description)
+        }
+    }
+
+    #if DEBUG
+    private static let debugConflicts = [
+        Conflict(system: screenshotShortcuts[2], action: "Capture Area", keys: "⇧⌘4"),
+        Conflict(system: screenshotShortcuts[0], action: "Capture Fullscreen", keys: "⇧⌘3"),
+    ]
+    #endif
 
     @MainActor
     static func openSystemSettings() {

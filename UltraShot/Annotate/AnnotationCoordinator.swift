@@ -103,6 +103,11 @@ final class AnnotationCoordinator {
     // MARK: - Helpers
 
     static func screenWithPointer() -> NSScreen {
+        #if DEBUG
+        if let index = Int(ProcessInfo.processInfo.environment["ULTRASHOT_DEBUG_SCREEN"] ?? ""), NSScreen.screens.indices.contains(index) {
+            return NSScreen.screens[index]
+        }
+        #endif
         let mouse = NSEvent.mouseLocation
         return NSScreen.screens.first { $0.frame.contains(mouse) } ?? NSScreen.main ?? NSScreen.screens[0]
     }
