@@ -170,6 +170,11 @@ public final class ScreenRecorder {
         if self.session?.token == session.token { self.session = nil }
         switch await session.sink.finish() {
         case .success(let finished):
+            if session.configuration.capturesSystemAudio, session.configuration.capturesMicrophone {
+                // One track per source plays only the first in most apps. If mixing fails, the
+                // two-track file is kept: it still plays fully in QuickTime.
+                try? await AudioTrackMixer.mixAudioTracks(in: session.configuration.outputURL)
+            }
             let result = RecordingResult(
                 url: session.configuration.outputURL,
                 duration: finished.duration,

@@ -3,6 +3,11 @@
 All notable changes to UltraShot. Each `## <version>` section is used as the
 GitHub Release notes and the in-app (Sparkle) update notes.
 
+## 0.2.4
+
+- **Sound in shared recordings**: recordings with both system audio and the microphone now have a single audio track that mixes the two. Before, WhatsApp, Slack, Teams and most players played only the system audio track, so the microphone was silent there.
+- **Annotations copy themselves**: in Capture & Annotate, every edit puts the edited image on the clipboard, so ⌘V works without pressing Copy. Follows the Screenshot **Copy to clipboard** setting.
+
 ## 0.2.3
 
 - **Move the recording area**: drag inside the selected area to move it, drag a corner or edge to resize it, and drag outside it to start a new selection. Before, a drag inside the area went through to the app underneath (selecting its text, for example).
