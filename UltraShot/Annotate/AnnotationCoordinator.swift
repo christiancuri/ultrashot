@@ -95,6 +95,10 @@ final class AnnotationCoordinator {
             guard let self, self.session === session else { return }
             self.session = nil
         }
+        if model?.afterCaptureActions(for: .screenshot).copyToClipboard ?? false {
+            let scale = configuration.baseScale
+            session.onLiveExport = { image in Clipboard.current.writeImage(image, scale: scale) }
+        }
         self.session = session
         session.show()
         debugAutomate(session)

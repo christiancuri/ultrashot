@@ -33,6 +33,11 @@ final class AnnotationSession {
     let editor = AnnotationEditor()
     /// Called once the session has closed (after the completion).
     var onFinish: (() -> Void)?
+    /// Called with the flattened selection shortly after each edit or selection change (see
+    /// `AnnotationSession+LiveCopy`). `nil` turns live copying off.
+    var onLiveExport: ((CGImage) -> Void)?
+    var liveExportTask: Task<Void, Never>?
+    var lastLiveExport: LiveExportState?
 
     private(set) var overlay: OverlaySession?
     private(set) var canvas: AnnotationCanvasView?
@@ -104,6 +109,7 @@ final class AnnotationSession {
         if let scrollMonitor { NSEvent.removeMonitor(scrollMonitor) }
         scrollMonitor = nil
         scrollCommitTask?.cancel()
+        liveExportTask?.cancel()
         toolbars.closePopover()
         ColorPanelBridge.shared.dismiss()
         overlay?.onCancel = nil
@@ -121,9 +127,10 @@ final class AnnotationSession {
     // MARK: - Export
 
     /// The selection flattened at the base image's full resolution.
-    func exportImage() -> CGImage? {
+    /// `commitText: false` leaves a text box being typed in open (and out of the export).
+    func exportImage(commitText: Bool = true) -> CGImage? {
         guard let canvas, let selection = selectionView?.selection else { return nil }
-        canvas.endTextEditing()
+        if commitText { canvas.endTextEditing() }
         let mapping = CanvasMapping(displayRect: canvas.frame, canvasSize: canvas.canvasSize)
         guard let crop = mapping.cropPixelRect(forViewSelection: selection, imageScale: configuration.baseScale) else { return nil }
         return AnnotationRenderer.export(
@@ -215,6 +222,7 @@ final class AnnotationSession {
     private func editorChanged() {
         toolbars.update(tool: editor.tool, color: editor.style.color, canUndo: editor.canUndo, canRedo: editor.canRedo)
         canvas?.needsDisplay = true
+        scheduleLiveExport()
     }
 
     private func selectionDidChange() {
@@ -223,6 +231,7 @@ final class AnnotationSession {
         lastSelection = view.selection
         toolbars.place(around: selection, in: view.bounds)
         canvas?.needsDisplay = true
+        scheduleLiveExport()
     }
 
     /// File mode: keeps the selection on the image. A move is pushed back inside; a resize

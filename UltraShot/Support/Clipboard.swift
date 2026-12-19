@@ -66,6 +66,29 @@ struct Clipboard {
         }
     }
 
+    /// Puts `image` on the pasteboard as PNG and TIFF data at `scale` pixels per point (the
+    /// annotator's live copy). Encoding runs off the main actor; a newer write wins.
+    func writeImage(_ image: CGImage, scale: CGFloat) {
+        let write = Self.beginWrite()
+        Task { @MainActor in
+            let encoded: PasteboardImage
+            do {
+                encoded = try await Task.detached(priority: .userInitiated) {
+                    try PasteboardImage(fileData: ImageEncoder.data(for: image, format: .png, scale: scale))
+                }.value
+            } catch {
+                Log.app.error("live copy failed: \(error.localizedDescription, privacy: .public)")
+                return
+            }
+            guard write == Self.writeCount else { return }
+            let item = NSPasteboardItem()
+            item.setData(encoded.png, forType: .png)
+            item.setData(encoded.tiff, forType: .tiff)
+            pasteboard.clearContents()
+            pasteboard.writeObjects([item])
+        }
+    }
+
     /// Puts a file reference on the pasteboard (recordings).
     func writeFileURL(_ url: URL) {
         _ = Self.beginWrite()
